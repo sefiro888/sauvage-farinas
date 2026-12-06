@@ -30,3 +30,15 @@
   }
   w.addEventListener('scroll',function(){w.requestAnimationFrame(par)},{passive:true});par();
 })();
+
+/* Reels: el iframe de Instagram solo se carga al pulsar */
+(function(){
+  document.querySelectorAll('.reel').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.querySelector('iframe'))return;
+      var f=document.createElement('iframe');f.src='https://www.instagram.com/reel/'+b.getAttribute('data-code')+'/embed/';
+      f.allow='autoplay; encrypted-media';f.loading='lazy';f.title='Reel de Instagram';
+      b.innerHTML='';b.appendChild(f);
+    });
+  });
+})();
