@@ -86,7 +86,7 @@
   var b=d.body,btn=$('.burger'),fm=$('.fmenu');
   function setOpen(o){b.classList.toggle('menu-open',o);if(btn)btn.setAttribute('aria-expanded',o);if(fm)fm.setAttribute('aria-hidden',!o)}
   if(btn&&fm){btn.addEventListener('click',function(){setOpen(!b.classList.contains('menu-open'))});
-    $('.fm-x',fm).addEventListener('click',function(){setOpen(false)});
+    $('.fm-x',fm).addEventListener('click',function(){setOpen(false)});var mx=$('.fmm-x',fm);if(mx)mx.addEventListener('click',function(){setOpen(false)});
     d.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
     $$('a',fm).forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
     var tg=$('.fm-tg',fm),sub=$('.fm-sub',fm);
