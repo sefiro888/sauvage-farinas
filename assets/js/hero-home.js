@@ -2,7 +2,7 @@
 (function(){
   var d=document,hx=d.getElementById('hx');if(!hx)return;
   var $$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
-  var KEY='sv-hero2',ORD=[7,8,9,10,11,12,13,1,2,3,4,5,6],cur=7,t9=null,t10=null,t13=null,raf12=null,timer=null,idx=0,ptimer=null,pi=0;
+  var KEY='sv-hero2',ORD=[7,8,11,12,2,4],cur=7,t9=null,t10=null,t13=null,raf12=null,timer=null,idx=0,ptimer=null,pi=0;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* 2 · galería */
   var sl=$$('.hv2 .sl'),dots=$$('.hv2 .dots button'),ct=hx.querySelector('.hv2 .ct');
@@ -89,8 +89,8 @@
   }
   var q=(location.search.match(/[?&]h=(1[0-3]|[1-9])/)||[])[1],s0=null;
   try{s0=localStorage.getItem(KEY)}catch(e){}
-  set(+(q||s0||7),false);
-  hx.querySelector('#hsGo').addEventListener('click',function(){set(ORD[(ORD.indexOf(cur)+1)%ORD.length],true)});
+  var v0=+(q||s0||7);if(ORD.indexOf(v0)<0)v0=7;set(v0,false);
+  
   $$('.hs-n button').forEach(function(b){b.addEventListener('click',function(){set(+b.getAttribute('data-v'),true)})});
   dots.forEach(function(b,k){b.addEventListener('click',function(){show(k);if(cur===2)auto()})});
   window.addEventListener('resize',function(){cvs.forEach(size)});
