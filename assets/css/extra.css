@@ -636,3 +636,21 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .dl a.c-fb:hover span{border-color:#1877f2;box-shadow:0 12px 28px rgba(10,4,1,.45),0 0 22px rgba(24,119,242,.4)}
 .dl a.c-tel:hover span{border-color:var(--gold-l);box-shadow:0 12px 28px rgba(10,4,1,.45),0 0 22px rgba(216,182,134,.4)}
 .dial.open .dl a{transform:none}
+
+/* ===== Barra inferior v4: discreta y fina ===== */
+@media(max-width:1020px){
+  .mbar{left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:0;padding:5px;border-radius:40px;border:1px solid rgba(216,182,134,.32);background:rgba(34,15,8,.82);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 10px 30px rgba(10,4,1,.4)}
+  .mbar a{flex-direction:row;gap:7px;padding:11px 4px;border-radius:34px;font:500 .58rem var(--sans);letter-spacing:.16em;color:rgba(248,241,231,.88)}
+  .mbar a svg{width:17px;height:17px;stroke-width:1.3;color:var(--gold-l)}
+  .mbar a.pri{margin:0;padding:11px 6px;overflow:visible;animation:none;background:linear-gradient(135deg,rgba(216,182,134,.2),rgba(185,139,88,.08));box-shadow:inset 0 0 0 1px rgba(216,182,134,.55);color:#fff;font-weight:500;letter-spacing:.16em}
+  .mbar a.pri::after{display:none}
+  .mbar a.pri svg{width:17px;height:17px;fill:none;stroke:currentColor;color:var(--gold-l)}
+  .mbar a:active,.mbar a.pri:active{transform:none;background:rgba(216,182,134,.2)}
+  body{padding-bottom:84px}.dial{bottom:84px}
+}
+@media(max-width:640px){.dial{bottom:84px;right:16px}.totop{bottom:92px}}
+@media(max-width:400px){.mbar a{flex-direction:column;gap:3px;padding:8px 2px;font-size:.52rem;letter-spacing:.12em}}
+.dm{width:50px;height:50px;color:var(--gold-l);background:rgba(34,15,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(216,182,134,.6);box-shadow:0 8px 24px rgba(10,4,1,.4)}
+.dm .i1 svg{width:21px;height:21px;stroke-width:1.3}.dm .i2{color:var(--gold-l)}
+.dm b{border:1px solid rgba(216,182,134,.45);animation-duration:3.4s}
+.dm:hover{transform:none;border-color:var(--gold-l);box-shadow:0 8px 24px rgba(10,4,1,.4),0 0 18px rgba(216,182,134,.3)}
