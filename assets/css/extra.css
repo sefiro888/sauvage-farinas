@@ -595,3 +595,25 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 @media(max-width:1020px){.nav9{bottom:118px}.cap9{bottom:166px}}
 @media(max-width:1020px){.hv11 .wrap{padding-top:calc(var(--hdr) + 330px)}}
 .hs-t{font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);padding:0 8px 0 14px;white-space:nowrap}.hs-n{max-width:none;overflow:visible}@media(max-width:1020px){.hs-t{display:none}.hs-n{max-width:calc(100vw - 24px);overflow-x:auto}}
+
+/* ===== Botones flotantes v3: barra con botón central elevado + botón de redes dorado ===== */
+@keyframes shine3{0%{transform:translateX(-130%) skewX(-20deg)}55%,100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes halo3{0%{box-shadow:0 0 0 0 rgba(216,182,134,.55)}100%{box-shadow:0 0 0 20px rgba(216,182,134,0)}}
+@media(max-width:1020px){
+  .mbar{grid-template-columns:1fr 1.25fr 1fr;align-items:end;gap:0;padding:8px 8px 7px;overflow:visible;border-radius:26px;border:1px solid rgba(216,182,134,.45);background:linear-gradient(180deg,rgba(66,32,16,.9),rgba(30,13,7,.95))}
+  .mbar a{flex-direction:column;gap:5px;padding:9px 2px 4px;font:500 .56rem var(--sans);letter-spacing:.16em;border-radius:16px}
+  .mbar a svg{width:22px;height:22px;stroke-width:1.3;color:var(--gold-l)}
+  .mbar a:not(.pri):active{background:rgba(216,182,134,.16)}
+  .mbar a.pri{margin-top:-30px;padding:15px 6px 11px;border-radius:24px;overflow:hidden;color:#2a130a;font-weight:700;letter-spacing:.14em;background:linear-gradient(145deg,#f0d9b0 0%,#d8b686 38%,#b98b58 72%,#8e6130 100%);box-shadow:0 14px 30px rgba(10,4,1,.55),0 0 0 4px rgba(42,19,10,.92),0 0 0 5px rgba(216,182,134,.6),inset 0 1px 0 rgba(255,255,255,.55);animation:halo3 2.8s ease-out infinite}
+  .mbar a.pri svg{width:27px;height:27px;fill:currentColor;stroke:none;color:#2a130a}
+  .mbar a.pri::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine3 3.8s ease-in-out infinite;pointer-events:none}
+  .mbar a.pri:active{transform:scale(.96)}
+  body{padding-bottom:104px}.dial{bottom:112px}
+}
+@media(max-width:640px){.dial{bottom:112px}.totop{bottom:120px}}
+@media(max-width:400px){.mbar a{font-size:.5rem;letter-spacing:.1em;padding:9px 1px 4px}}
+.dm{width:60px;height:60px;color:#2a130a;border:0;background:linear-gradient(145deg,#f0d9b0 0%,#d8b686 40%,#b98b58 75%,#8e6130 100%);box-shadow:0 14px 30px rgba(10,4,1,.5),0 0 0 4px rgba(42,19,10,.88),0 0 0 5px rgba(216,182,134,.65),inset 0 1px 0 rgba(255,255,255,.55);overflow:visible}
+.dm .i1 svg{width:26px;height:26px;stroke-width:1.6}
+.dm .i2{color:#2a130a}
+.dm b{border:2px solid rgba(240,217,176,.7);animation:ring 2.4s infinite}
+.dm:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 18px 36px rgba(10,4,1,.55),0 0 0 4px rgba(42,19,10,.88),0 0 0 5px var(--gold-l),0 0 30px rgba(216,182,134,.5),inset 0 1px 0 rgba(255,255,255,.55)}
